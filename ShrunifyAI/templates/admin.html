@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Knowledge Base · Shrunify AI{% endblock %}
+{% block section %}KNOWLEDGE BASE{% endblock %}
+{% block heading %}Knowledge base manager{% endblock %}
+{% block body %}
+<section class="admin-intro"><div><div class="eyebrow">CONTENT MANAGEMENT</div><h1>Campus knowledge base</h1><p>Add and maintain the questions Shrunify can answer.</p></div><a class="button secondary" href="/">← Back to assistant</a></section>
+<div class="admin-grid">
+  <section class="admin-card"><h3>Add a campus FAQ</h3><p class="muted">Use clear questions and concise, verified answers.</p>
+    <form method="post" action="/admin/faq" class="faq-form">
+      <label>Category<input name="category" required placeholder="e.g. Academics"></label>
+      <label>Question<input name="question" required placeholder="e.g. When does the semester begin?"></label>
+      <label>Answer<textarea name="answer" rows="4" required placeholder="Enter the official information..."></textarea></label>
+      <button class="button primary" type="submit">＋ Add FAQ</button>
+    </form>
+  </section>
+  <section class="admin-card"><div class="list-heading"><div><h3>Saved FAQs</h3><p class="muted">{{ faqs|length }} knowledge entries · {{ total_chats }} chat questions</p></div></div>
+    <div class="faq-list">{% for faq in faqs %}<div class="faq-row"><div><span class="category">{{ faq.category }}</span><b>{{ faq.question }}</b><p>{{ faq.answer }}</p></div><form method="post" action="/admin/faq/{{ faq.id }}/delete" onsubmit="return confirm('Delete this FAQ?')"><button class="delete-btn" title="Delete FAQ">×</button></form></div>{% endfor %}</div>
+  </section>
+</div>
+<section class="admin-card recent-card"><h3>Recent questions</h3>{% if recent %}{% for chat in recent %}<div class="recent-row"><b>{{ chat.user_message }}</b><p>{{ chat.bot_reply }}</p><small>{{ chat.created_at.strftime("%d %b %Y, %I:%M %p") }}</small></div>{% endfor %}{% else %}<p class="muted">No questions have been asked yet.</p>{% endif %}</section>
+{% endblock %}

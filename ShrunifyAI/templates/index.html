@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Shrunify AI · Campus Assistant{% endblock %}
+{% block body %}
+<section class="hero">
+  <div><div class="eyebrow">YOUR CAMPUS, SIMPLIFIED</div><h1>Hi there. What can I<br><span>help you find today?</span></h1><p>Ask questions about admissions, exams, placements, library services and more.</p></div>
+  <div class="hero-art"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="bot-face"><span class="antenna"></span><div class="eyes"><i></i><i></i></div><div class="smile"></div></div><div class="sparkle sp-one">✦</div><div class="sparkle sp-two">✧</div></div>
+</section>
+<div class="metrics"><div class="metric"><span class="metric-icon purple">▤</span><div><b>{{ total_faqs }}</b><small>Campus topics</small></div></div><div class="metric"><span class="metric-icon mint">↗</span><div><b>{{ total_chats }}</b><small>Questions answered</small></div></div><div class="metric"><span class="metric-icon gold">◷</span><div><b>24/7</b><small>Self-service access</small></div></div></div>
+<section class="workspace">
+  <div class="chat-panel">
+    <div class="chat-header"><div class="bot-avatar">S<span></span></div><div><b>Shrunify Assistant</b><small><i></i> Ready to help</small></div><span class="header-tag">CAMPUS BOT</span></div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="message bot"><div class="message-avatar">S</div><div class="bubble-wrap"><span class="sender">SHRUNIFY ASSISTANT</span><div class="bubble">Hello! 👋 I'm your campus information assistant. Ask me about admissions, fees, exams, timetable, library or placements.</div><time>Just now</time></div></div>
+    </div>
+    <div class="suggestions"><span>TRY ASKING</span><button data-question="How do I apply for admission?">Admissions</button><button data-question="Where can I find exam notifications?">Exam updates</button><button data-question="How do I contact the placement cell?">Placements</button><button data-question="What are the library timings?">Library</button></div>
+    <form class="chat-input" id="chatForm"><input id="messageInput" autocomplete="off" maxlength="1000" placeholder="Type your campus question here..." aria-label="Your question"><button type="submit" aria-label="Send message">➤</button></form>
+    <div class="chat-disclaimer">Shrunify uses a college FAQ knowledge base. Verify time-sensitive information with college staff.</div>
+  </div>
+  <aside class="right-column">
+    <div class="info-card"><div class="card-title"><span>✦</span> What I can help with</div><a class="topic" href="#" data-question="How can I apply for admission?"><span class="topic-icon violet">⌂</span><span><b>Admissions</b><small>Eligibility and documents</small></span><em>›</em></a><a class="topic" href="#" data-question="Where can I find fee details?"><span class="topic-icon orange">₹</span><span><b>Fees & accounts</b><small>Fee-related guidance</small></span><em>›</em></a><a class="topic" href="#" data-question="Where are examination notifications published?"><span class="topic-icon blue">▣</span><span><b>Examinations</b><small>Schedules and notices</small></span><em>›</em></a><a class="topic" href="#" data-question="How do I contact the placement cell?"><span class="topic-icon green">↗</span><span><b>Placements</b><small>Drives and opportunities</small></span><em>›</em></a><a class="topic" href="#" data-question="What are the library timings?"><span class="topic-icon pink">▤</span><span><b>Library</b><small>Hours and resources</small></span><em>›</em></a></div>
+    <div class="notice-card"><div class="notice-icon">i</div><div><b>Need official confirmation?</b><p>This demo contains sample campus FAQs. Contact your college office for confirmed dates, fees and policies.</p></div></div>
+    <div class="admin-link"><a href="/admin">Manage campus FAQs <span>↗</span></a></div>
+  </aside>
+</section>
+{% endblock %}
